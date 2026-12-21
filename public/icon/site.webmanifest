@@ -1,0 +1,26 @@
+{
+  "name": "PyTestOracle",
+  "short_name": "PyTestOracle",
+  "description": "Zero-execution static analyzer for test oracle weakness (W01-W08) in Python pytest unit tests.",
+  "start_url": "../",
+  "display": "standalone",
+  "background_color": "#0B0E14",
+  "theme_color": "#0B0E14",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
