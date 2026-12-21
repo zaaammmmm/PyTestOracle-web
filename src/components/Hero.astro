@@ -3,8 +3,8 @@ import HeroCtaOs from './HeroCtaOs';
 import HeroMockup from './HeroMockup';
 ---
 
-<section id="top" class="pb-14 pt-12 md:pb-20 md:pt-20">
-  <div class="site-container">
+<section id="top" class="hero-backdrop overflow-hidden pb-16 pt-12 md:pb-24 md:pt-20">
+  <div class="site-container relative z-10">
     <div class="mx-auto flex max-w-4xl flex-col items-center text-center">
       <a
         href="https://github.com/zaaammmmm/PyTestOracle/releases/tag/v0.1.0"
@@ -18,13 +18,11 @@ import HeroMockup from './HeroMockup';
         <span>Release notes</span>
       </a>
 
-      <h1
-        class="mt-6 max-w-4xl text-[2.35rem] font-bold leading-[1.06] tracking-[-0.03em] text-[var(--ink)] sm:text-[3.35rem] md:text-[4.15rem]"
-      >
+      <h1 class="display-hero mt-7 max-w-4xl text-[var(--ink)]">
         Catch weak pytest assertions before CI passes a broken test.
       </h1>
 
-      <p class="mt-5 max-w-[62ch] text-base leading-relaxed text-[var(--muted)] sm:text-lg">
+      <p class="mt-6 max-w-[58ch] text-base leading-[1.6] text-[var(--muted)] sm:text-[1.15rem]">
         Run <code class="text-[0.92em] text-[var(--ink)]">pytest-oracle</code> with zero arguments
         inside any Git repository. It auto-detects the Git root, resolves
         <code class="text-[0.92em] text-[var(--ink)]">merge-base</code>, loads

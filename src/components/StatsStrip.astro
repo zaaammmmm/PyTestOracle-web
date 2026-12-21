@@ -7,18 +7,18 @@ const stats = [
 ];
 ---
 
-<section aria-label="Key metrics" class="border-y border-[var(--border)] bg-[var(--bg)]">
+<section aria-label="Key metrics" class="bg-[var(--bg)]">
   <div class="site-container py-6">
     <div
       class="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--border)] lg:grid-cols-4"
     >
       {
         stats.map((item) => (
-          <div class="bg-[var(--surface)] px-5 py-5">
-            <div class="font-mono tabular-nums text-2xl font-semibold tracking-[-0.02em] text-[var(--ink)] sm:text-[1.65rem]">
+          <div class="bg-[var(--surface)] px-5 py-6 sm:px-6 sm:py-7">
+            <div class="font-mono tabular-nums text-[2rem] font-bold leading-none tracking-[-0.03em] text-[var(--ink)] sm:text-[2.65rem]">
               {item.value}
             </div>
-            <div class="mt-1 text-sm text-[var(--muted)]">{item.label}</div>
+            <div class="mt-2.5 text-sm text-[var(--muted)]">{item.label}</div>
           </div>
         ))
       }

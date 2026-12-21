@@ -114,7 +114,7 @@ export default function RulesMosaic() {
           {/* Left copy column (inspired by recording.mp4 Themes section) */}
           <div className="min-w-0 lg:col-span-5">
             <div className="font-mono text-xs text-[var(--amber)]">// rules w01–w08</div>
-            <h2 className="mt-3 text-3xl font-bold leading-[1.12] tracking-[-0.03em] text-[var(--ink)] sm:text-[2.35rem]">
+            <h2 className="display-section mt-3 text-[var(--ink)]">
               8 oracle rules, checked statically.
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-[var(--muted)] sm:text-base">
@@ -152,11 +152,11 @@ export default function RulesMosaic() {
               {/* Soft edge fade masks */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 top-0 z-10 h-16 bg-gradient-to-b from-[#0B0E14] to-transparent"
+                className="pointer-events-none absolute inset-x-0 top-0 z-10 h-16 bg-gradient-to-b from-[#07090E] to-transparent"
               />
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-16 bg-gradient-to-t from-[#0B0E14] to-transparent"
+                className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-16 bg-gradient-to-t from-[#07090E] to-transparent"
               />
 
               <div
