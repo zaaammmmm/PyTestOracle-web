@@ -145,7 +145,7 @@ export default function RulesMosaic() {
           {/* Right 3D-tilted opposing-column animated card wall */}
           <div className="min-w-0 lg:col-span-7">
             <div
-              className="relative h-[380px] overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--bg)] sm:h-[430px]"
+              className="relative h-[380px] overflow-hidden bg-[var(--bg)] sm:h-[430px]"
               onMouseEnter={() => setPaused(true)}
               onMouseLeave={() => setPaused(false)}
             >
