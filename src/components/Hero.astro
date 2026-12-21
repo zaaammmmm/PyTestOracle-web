@@ -1,4 +1,5 @@
 ---
+import HeroCtaOs from './HeroCtaOs';
 import HeroMockup from './HeroMockup';
 
 const installCmd = 'pipx install git+https://github.com/zaaammmmm/PyTestOracle.git@v0.1.0';
@@ -34,46 +35,23 @@ const installCmd = 'pipx install git+https://github.com/zaaammmmm/PyTestOracle.g
         calling an LLM.
       </p>
 
-      <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:items-stretch">
-        <div
-          class="flex min-w-0 flex-1 items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-1.5 pl-3.5"
-        >
-          <span class="font-mono select-none text-sm text-[var(--accent)]" aria-hidden="true">$</span>
-          <pre
-            class="code-scroll m-0 min-w-0 flex-1 py-2 text-[0.84rem] text-[var(--ink)]"
-          ><code>{installCmd}</code></pre>
-          <button
-            type="button"
-            data-copy-text={installCmd}
-            class="pressable btn-primary inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-lg bg-[var(--accent)] px-3.5 text-xs font-semibold text-[var(--on-accent)]"
-            aria-label="Copy pipx install command"
-          >
-            <svg
-              width="14"
-              height="14"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2.2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <rect x="9" y="9" width="13" height="13" rx="2"></rect>
-              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-            </svg>
-            <span data-copy-label>Copy</span>
-          </button>
-        </div>
+      <HeroCtaOs client:load />
 
-        <a
-          href="https://github.com/zaaammmmm/PyTestOracle"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="pressable hover-surface hover-border inline-flex min-h-[48px] shrink-0 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface)] px-5 text-sm font-medium text-[var(--ink)] no-underline"
+      <div
+        class="mt-4 flex max-w-2xl items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-1.5 pl-3.5"
+      >
+        <span class="font-mono select-none text-sm text-[var(--accent)]" aria-hidden="true">$</span>
+        <pre
+          class="code-scroll m-0 min-w-0 flex-1 py-2 text-[0.82rem] text-[var(--ink)]"
+        ><code>{installCmd}</code></pre>
+        <button
+          type="button"
+          data-copy-text={installCmd}
+          class="pressable hover-surface hover-ink inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 text-xs font-mono text-[var(--muted)]"
+          aria-label="Copy pipx install command"
         >
-          View source on GitHub
-        </a>
+          <span data-copy-label>Copy</span>
+        </button>
       </div>
     </div>
 

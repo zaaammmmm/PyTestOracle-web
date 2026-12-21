@@ -191,6 +191,37 @@ details[open] .accordion-chevron {
   visibility: visible;
 }
 
+/* Tilted W01-W08 mosaic marquee (compositor transform only) */
+@keyframes mosaicUp {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+@keyframes mosaicDown {
+  from {
+    transform: translateY(-50%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.mosaic-track-up {
+  animation: mosaicUp 24s linear infinite;
+}
+
+.mosaic-track-down {
+  animation: mosaicDown 26s linear infinite;
+}
+
+.mosaic-paused {
+  animation-play-state: paused;
+}
+
 /* Reduced motion: disable movement/transitions immediately */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -198,6 +229,11 @@ details[open] .accordion-chevron {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .mosaic-track-up,
+  .mosaic-track-down {
+    animation: none !important;
   }
 
   .pressable:active {

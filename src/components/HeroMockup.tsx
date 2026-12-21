@@ -21,7 +21,6 @@ export default function HeroMockup() {
       const el = containerRef.current;
       if (!el) return;
       const rect = el.getBoundingClientRect();
-      // Subtle 3.5deg tilt near top of viewport, smoothly flattening to 0deg as it scrolls into focus
       const progress = Math.min(Math.max((rect.top - 120) / 420, 0), 1);
       setTiltDeg(Number((progress * 3.5).toFixed(2)));
     };
@@ -66,21 +65,28 @@ export default function HeroMockup() {
   return (
     <div ref={containerRef} className="mt-10" style={{ perspective: '1200px' }}>
       <div
-        className="overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)]"
+        className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-2xl shadow-black/40"
         style={{
           transform: tiltDeg > 0 ? `rotateX(${tiltDeg}deg)` : 'none',
           transformOrigin: 'center top',
           transition: 'transform 120ms cubic-bezier(0.23, 1, 0.32, 1)',
         }}
       >
-        {/* Single clean terminal header bar (no nested double titlebars) */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] bg-[var(--surface-elevated)] px-4 py-2.5 text-xs">
-          <div className="flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-[var(--muted)]">
-            <span className="text-[var(--ink)]">tests/test_discount.py</span>
-            <span className="hidden sm:inline" aria-hidden="true">
-              /
-            </span>
-            <span className="hidden sm:inline">pytest-oracle (zero-arg)</span>
+        {/* Single macOS desktop window titlebar (no nested double frames) */}
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] bg-[var(--surface-elevated)] px-4 py-3 text-xs">
+          <div className="flex min-w-0 items-center gap-3">
+            <div className="flex shrink-0 items-center gap-1.5" aria-hidden="true">
+              <span className="size-3 rounded-full bg-[#FF5F56]" />
+              <span className="size-3 rounded-full bg-[#FFBD2E]" />
+              <span className="size-3 rounded-full bg-[#27C93F]" />
+            </div>
+            <div className="flex min-w-0 items-center gap-2 font-mono text-[var(--muted)]">
+              <span className="truncate text-[var(--ink)]">~/discount-demo</span>
+              <span className="hidden sm:inline" aria-hidden="true">
+                —
+              </span>
+              <span className="hidden sm:inline">pytest-oracle (zero-arg)</span>
+            </div>
           </div>
 
           <div
@@ -163,7 +169,7 @@ export default function HeroMockup() {
             {/* Left: Python test snippet */}
             <div className="min-w-0 p-4 sm:p-5">
               <div className="mb-3 flex items-center justify-between text-xs font-mono text-[var(--muted)]">
-                <span>// input test file</span>
+                <span>tests/test_discount.py</span>
                 {mode === 'fail' ? (
                   <span className="text-[#FCA5A5]">line 5: always truthy tuple</span>
                 ) : (
