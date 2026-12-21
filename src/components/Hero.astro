@@ -1,31 +1,30 @@
 ---
 import HeroCtaOs from './HeroCtaOs';
 import HeroMockup from './HeroMockup';
-
-const installCmd = 'pipx install git+https://github.com/zaaammmmm/PyTestOracle.git@v0.1.0';
 ---
 
 <section id="top" class="pb-14 pt-12 md:pb-20 md:pt-20">
   <div class="site-container">
-    <div class="max-w-3xl">
+    <div class="mx-auto flex max-w-4xl flex-col items-center text-center">
       <a
         href="https://github.com/zaaammmmm/PyTestOracle/releases/tag/v0.1.0"
         target="_blank"
         rel="noopener noreferrer"
-        class="pressable hover-surface hover-border inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 text-xs font-medium text-[var(--muted)] no-underline"
+        class="pressable hover-surface hover-border inline-flex items-center gap-2.5 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3.5 py-1.5 text-xs font-medium text-[var(--muted)] no-underline"
       >
         <span class="size-2 rounded-full bg-[var(--accent)]" aria-hidden="true"></span>
-        <span class="font-mono tabular-nums text-[var(--ink)]">v0.1.0</span>
-        <span>GitHub Release</span>
+        <span class="font-mono tabular-nums text-[var(--ink)]">v0.1.0 is out</span>
+        <span class="h-3 w-px bg-[var(--border)]" aria-hidden="true"></span>
+        <span>Release notes</span>
       </a>
 
       <h1
-        class="mt-5 text-[2.15rem] font-bold leading-[1.12] tracking-[-0.03em] text-[var(--ink)] sm:text-[2.85rem] md:text-[3.35rem]"
+        class="mt-6 max-w-4xl text-[2.35rem] font-bold leading-[1.06] tracking-[-0.03em] text-[var(--ink)] sm:text-[3.35rem] md:text-[4.15rem]"
       >
         Catch weak pytest assertions before CI passes a broken test.
       </h1>
 
-      <p class="mt-5 max-w-[66ch] text-base leading-relaxed text-[var(--muted)] sm:text-lg">
+      <p class="mt-5 max-w-[62ch] text-base leading-relaxed text-[var(--muted)] sm:text-lg">
         Run <code class="text-[0.92em] text-[var(--ink)]">pytest-oracle</code> with zero arguments
         inside any Git repository. It auto-detects the Git root, resolves
         <code class="text-[0.92em] text-[var(--ink)]">merge-base</code>, loads
@@ -36,23 +35,6 @@ const installCmd = 'pipx install git+https://github.com/zaaammmmm/PyTestOracle.g
       </p>
 
       <HeroCtaOs client:load />
-
-      <div
-        class="mt-4 flex max-w-2xl items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-1.5 pl-3.5"
-      >
-        <span class="font-mono select-none text-sm text-[var(--accent)]" aria-hidden="true">$</span>
-        <pre
-          class="code-scroll m-0 min-w-0 flex-1 py-2 text-[0.82rem] text-[var(--ink)]"
-        ><code>{installCmd}</code></pre>
-        <button
-          type="button"
-          data-copy-text={installCmd}
-          class="pressable hover-surface hover-ink inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 text-xs font-mono text-[var(--muted)]"
-          aria-label="Copy pipx install command"
-        >
-          <span data-copy-label>Copy</span>
-        </button>
-      </div>
     </div>
 
     <HeroMockup client:load />

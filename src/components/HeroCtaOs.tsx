@@ -68,34 +68,36 @@ export default function HeroCtaOs() {
   };
 
   return (
-    <div className="mt-7 flex flex-wrap items-center gap-3">
-      <a
-        href="#install"
-        onClick={handleInstallClick}
-        className="pressable btn-primary inline-flex min-h-[46px] items-center gap-2 rounded-xl bg-[var(--accent)] px-5 text-sm font-semibold text-[var(--on-accent)] no-underline"
-      >
-        <OsIcon os={os} />
-        <span>Install for {OS_LABEL[os]}</span>
-      </a>
+    <div className="mt-8 flex flex-col items-center">
+      <div className="flex flex-wrap items-center justify-center gap-3">
+        <a
+          href="#install"
+          onClick={handleInstallClick}
+          className="pressable btn-primary inline-flex min-h-[48px] items-center gap-2.5 rounded-full bg-[var(--accent)] px-6 text-sm font-semibold text-[var(--on-accent)] no-underline"
+        >
+          <OsIcon os={os} />
+          <span>Install for {OS_LABEL[os]}</span>
+        </a>
 
-      <a
-        href="https://github.com/zaaammmmm/PyTestOracle"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="pressable hover-surface hover-border inline-flex min-h-[46px] items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface)] px-5 text-sm font-medium text-[var(--ink)] no-underline"
-      >
-        View source
-      </a>
+        <a
+          href="https://github.com/zaaammmmm/PyTestOracle"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="pressable hover-surface hover-border inline-flex min-h-[48px] items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] px-6 text-sm font-medium text-[var(--ink)] no-underline"
+        >
+          View source
+        </a>
+      </div>
 
-      <span className="w-full text-xs text-[var(--muted)] sm:w-auto sm:pl-1">
-        Python 3.11+ · MIT License ·{' '}
+      <p className="mt-4 text-center text-xs text-[var(--muted)]">
+        Free and open source · MIT License · Zero code execution ·{' '}
         <a
           href="#install"
           className="hover-ink text-[var(--muted)] underline underline-offset-4"
         >
           Linux, macOS &amp; Windows
         </a>
-      </span>
+      </p>
     </div>
   );
 }
