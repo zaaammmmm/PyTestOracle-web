@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import StatsStrip from '../components/StatsStrip.astro';
+import FeatureShowcases from '../components/FeatureShowcases';
+import RulesMosaic from '../components/RulesMosaic';
+import OracleDemo from '../components/OracleDemo.astro';
+import InstallSection from '../components/InstallSection.astro';
+import RulesTable from '../components/RulesTable.astro';
+import UnderTheHood from '../components/UnderTheHood.astro';
+import FaqSection from '../components/FaqSection.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<BaseLayout>
+  <Header />
+  <main id="main">
+    <Hero />
+    <StatsStrip />
+    <FeatureShowcases client:visible />
+    <RulesMosaic client:visible />
+    <OracleDemo />
+    <InstallSection />
+    <RulesTable />
+    <UnderTheHood />
+    <FaqSection />
+  </main>
+  <Footer />
+</BaseLayout>
