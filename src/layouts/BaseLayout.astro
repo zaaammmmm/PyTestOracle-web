@@ -31,5 +31,47 @@ const {
   <body>
     <a href="#main" class="skip-link">Skip to content</a>
     <slot />
+
+    <script>
+      import Lenis from 'lenis';
+
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      if (!reducedMotion.matches) {
+        const lenis = new Lenis({
+          duration: 1.05,
+          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          smoothWheel: true,
+          wheelMultiplier: 0.95,
+          touchMultiplier: 1.1,
+        });
+
+        let rafId = 0;
+        function raf(time: number) {
+          lenis.raf(time);
+          rafId = requestAnimationFrame(raf);
+        }
+        rafId = requestAnimationFrame(raf);
+
+        // Smooth anchor navigation with sticky header offset
+        document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((anchor) => {
+          anchor.addEventListener('click', (e) => {
+            const href = anchor.getAttribute('href');
+            if (!href || href === '#') return;
+            const target = document.querySelector<HTMLElement>(href);
+            if (!target) return;
+            e.preventDefault();
+            lenis.scrollTo(target, { offset: -76 });
+          });
+        });
+
+        reducedMotion.addEventListener('change', (e) => {
+          if (e.matches) {
+            cancelAnimationFrame(rafId);
+            lenis.destroy();
+          }
+        });
+      }
+    </script>
   </body>
 </html>

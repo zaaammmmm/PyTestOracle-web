@@ -4,25 +4,28 @@ type HeroMode = 'fail' | 'pass' | 'video';
 
 export default function HeroMockup() {
   const [mode, setMode] = useState<HeroMode>('fail');
-  const [tiltDeg, setTiltDeg] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
   const containerRef = useRef<HTMLDivElement>(null);
+  const frameRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const frame = frameRef.current;
+    if (!frame) return;
     if (mq.matches) {
-      setTiltDeg(0);
+      frame.style.transform = 'none';
       return;
     }
 
     let rafId = 0;
     const updateTilt = () => {
       const el = containerRef.current;
-      if (!el) return;
+      if (!el || !frameRef.current) return;
       const rect = el.getBoundingClientRect();
       const progress = Math.min(Math.max((rect.top - 120) / 420, 0), 1);
-      setTiltDeg(Number((progress * 3.5).toFixed(2)));
+      const deg = (progress * 3.5).toFixed(2);
+      frameRef.current.style.transform = Number(deg) > 0 ? `rotateX(${deg}deg)` : 'none';
     };
 
     const onScroll = () => {
@@ -65,11 +68,11 @@ export default function HeroMockup() {
   return (
     <div ref={containerRef} className="mt-10" style={{ perspective: '1200px' }}>
       <div
+        ref={frameRef}
         className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-2xl shadow-black/40"
         style={{
-          transform: tiltDeg > 0 ? `rotateX(${tiltDeg}deg)` : 'none',
           transformOrigin: 'center top',
-          transition: 'transform 120ms cubic-bezier(0.23, 1, 0.32, 1)',
+          transition: 'transform 140ms cubic-bezier(0.23, 1, 0.32, 1)',
         }}
       >
         {/* Single macOS desktop window titlebar (no nested double frames) */}
@@ -83,7 +86,7 @@ export default function HeroMockup() {
             <div className="flex min-w-0 items-center gap-2 font-mono text-[var(--muted)]">
               <span className="truncate text-[var(--ink)]">~/discount-demo</span>
               <span className="hidden sm:inline" aria-hidden="true">
-                —
+                -
               </span>
               <span className="hidden sm:inline">pytest-oracle (zero-arg)</span>
             </div>

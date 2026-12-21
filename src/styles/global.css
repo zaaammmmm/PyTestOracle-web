@@ -191,6 +191,36 @@ details[open] .accordion-chevron {
   visibility: visible;
 }
 
+/* Lenis smooth scroll base */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+/* Smooth tab panel entrance (compositor-only opacity + transform) */
+[role="tabpanel"]:not(.hidden) {
+  animation: panelFadeIn 180ms var(--ease-out);
+}
+
+@keyframes panelFadeIn {
+  from {
+    opacity: 0.65;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 /* Tilted W01-W08 mosaic marquee (compositor transform only) */
 @keyframes mosaicUp {
   from {

@@ -118,9 +118,9 @@ export default function RulesMosaic() {
               8 oracle rules, checked statically.
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-[var(--muted)] sm:text-base">
-              Every weak test pattern — from missing assertions and silent Python tuple bugs to
+              Every weak test pattern - from missing assertions and silent Python tuple bugs to
               uncalled mock assertions and swallowed <code className="text-[var(--ink)]">try/except</code>{' '}
-              blocks — maps to a deterministic AST rule with explicit OWI weights and zero false CI
+              blocks - maps to a deterministic AST rule with explicit OWI weights and zero false CI
               blocks on static ambiguity.
             </p>
 

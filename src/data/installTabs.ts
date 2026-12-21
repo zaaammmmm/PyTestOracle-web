@@ -141,7 +141,7 @@ def test_discount_tuple_bug():
     assert (apply_discount(100.0, 0.1) == 90.0, "wrong total")
 EOF
 
-# 4. Run PyTestOracle — catches W02 with OWI [65.0, 65.0] and exits 1
+# 4. Run PyTestOracle - catches W02 with OWI [65.0, 65.0] and exits 1
 pytest-oracle
 
-# 5. Remove the outer parentheses around assert (...) and re-run — OWI [0.0, 0.0], exit 0`;
+# 5. Remove the outer parentheses around assert (...) and re-run - OWI [0.0, 0.0], exit 0`;
