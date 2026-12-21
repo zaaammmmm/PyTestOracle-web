@@ -1,0 +1,61 @@
+---
+const footerLinks = [
+  { href: 'https://github.com/zaaammmmm/PyTestOracle', label: 'GitHub' },
+  { href: 'https://github.com/zaaammmmm/PyTestOracle/releases/tag/v0.1.0', label: 'v0.1.0 Release' },
+  { href: 'https://github.com/zaaammmmm/PyTestOracle/issues', label: 'Issues' },
+  { href: 'https://github.com/zaaammmmm/PyTestOracle/blob/main/LICENSE', label: 'MIT License' },
+];
+---
+
+<footer class="border-t border-[var(--border)] bg-[var(--bg)] py-12">
+  <div class="site-container">
+    <div class="flex flex-col justify-between gap-6 sm:flex-row sm:items-center">
+      <div>
+        <div class="flex items-center gap-2.5">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 32 32"
+            fill="none"
+            aria-hidden="true"
+            class="shrink-0"
+          >
+            <rect width="32" height="32" rx="7" fill="#121722" />
+            <rect x="1" y="1" width="30" height="30" rx="6" stroke="#2B3548" stroke-width="1.5" />
+            <path
+              d="M9 11.5L14.5 16L9 20.5"
+              stroke="#22C55E"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path d="M16.5 20.5H23" stroke="#FFB347" stroke-width="2.2" stroke-linecap="round" />
+          </svg>
+          <span class="text-sm font-semibold text-[var(--ink)]">PyTestOracle</span>
+        </div>
+        <p class="mt-2 text-sm text-[var(--muted)]">
+          Zero-execution test oracle static analyzer for pytest.
+        </p>
+      </div>
+
+      <nav aria-label="Footer" class="flex flex-wrap items-center gap-x-6 gap-y-2">
+        {
+          footerLinks.map((link) => (
+            <a
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hover-ink text-sm text-[var(--muted)] no-underline transition-colors duration-150"
+            >
+              {link.label}
+            </a>
+          ))
+        }
+      </nav>
+    </div>
+
+    <div class="mt-8 border-t border-[var(--border)]/70 pt-6 text-xs text-[var(--muted)]">
+      Open source under MIT License. Built by Ahmad Zamroni Trikarta.
+    </div>
+  </div>
+</footer>

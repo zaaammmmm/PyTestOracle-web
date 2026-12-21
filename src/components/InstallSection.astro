@@ -1,0 +1,165 @@
+---
+import { INSTALL_TABS, WALKTHROUGH_SNIPPET } from '../data/installTabs';
+---
+
+<section id="install" class="site-section">
+  <div class="site-container">
+    <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+      <div class="max-w-2xl">
+        <h2 class="text-2xl font-bold tracking-[-0.02em] text-[var(--ink)] sm:text-3xl">
+          Install and wire into CI
+        </h2>
+        <p class="mt-3 text-[var(--muted)]">
+          Requires Python <code class="text-[0.92em] text-[var(--ink)]">&gt;= 3.11</code> and
+          <code class="text-[0.92em] text-[var(--ink)]">git</code>. Install from the pinned
+          <code class="text-[0.92em] text-[var(--ink)]">v0.1.0</code> GitHub tag, then run locally,
+          in <code class="text-[0.92em] text-[var(--ink)]">pre-commit</code>, or in GitHub Actions.
+        </p>
+      </div>
+    </div>
+
+    <div
+      class="mt-8 overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)]"
+    >
+      <!-- Tablist -->
+      <div
+        role="tablist"
+        aria-label="Installation and integration options"
+        class="flex flex-wrap gap-1.5 border-b border-[var(--border)] bg-[var(--surface-elevated)] p-3 sm:px-4"
+      >
+        {
+          INSTALL_TABS.map((tab, idx) => (
+            <button
+              type="button"
+              role="tab"
+              id={`install-tab-${tab.id}`}
+              aria-controls={`install-panel-${tab.id}`}
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              data-install-tab={tab.id}
+              class={`pressable min-h-[40px] rounded-lg border px-3.5 text-xs font-mono font-medium ${
+                idx === 0
+                  ? 'border-[var(--accent)]/60 bg-[var(--accent)]/15 text-[var(--ink)]'
+                  : 'hover-surface border-[var(--border)] bg-[var(--bg)] text-[var(--muted)]'
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))
+        }
+      </div>
+
+      <!-- Tab Panels -->
+      {
+        INSTALL_TABS.map((tab, idx) => (
+          <div
+            role="tabpanel"
+            id={`install-panel-${tab.id}`}
+            aria-labelledby={`install-tab-${tab.id}`}
+            data-install-panel={tab.id}
+            class={idx === 0 ? 'p-4 sm:p-5' : 'hidden p-4 sm:p-5'}
+          >
+            <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="font-mono text-xs text-[var(--amber)]">{tab.filename}</div>
+                <p class="mt-0.5 text-sm text-[var(--muted)]">{tab.note}</p>
+              </div>
+              <button
+                type="button"
+                data-copy-text={tab.code}
+                class="pressable hover-surface hover-ink inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3.5 text-xs font-mono text-[var(--muted)]"
+                aria-label={`Copy ${tab.label} snippet`}
+              >
+                <span data-copy-label>Copy snippet</span>
+              </button>
+            </div>
+            <pre
+              class="code-scroll m-0 rounded-lg border border-[var(--border)] bg-[var(--bg)] p-4 text-[0.82rem] leading-6 text-[var(--ink)]"
+            ><code>{tab.code}</code></pre>
+          </div>
+        ))
+      }
+    </div>
+
+    <!-- Collapsible 5-step try-it walkthrough -->
+    <details
+      class="mt-5 overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)]"
+    >
+      <summary
+        class="hover-surface flex min-h-[54px] cursor-pointer items-center justify-between gap-4 px-5 py-3.5 text-sm font-semibold text-[var(--ink)]"
+      >
+        <span>5-step local walkthrough (src/discount.py + tests/test_discount.py)</span>
+        <svg
+          class="accordion-chevron size-4 shrink-0 text-[var(--muted)]"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M6 9l6 6 6-6" />
+        </svg>
+      </summary>
+      <div class="border-t border-[var(--border)] p-4 sm:p-5">
+        <div class="mb-3 flex items-center justify-between gap-2">
+          <span class="font-mono text-xs text-[var(--muted)]">
+            // run in a throwaway folder to verify W02 detection end-to-end
+          </span>
+          <button
+            type="button"
+            data-copy-text={WALKTHROUGH_SNIPPET}
+            class="pressable hover-surface hover-ink inline-flex min-h-[36px] shrink-0 items-center rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 text-xs font-mono text-[var(--muted)]"
+          >
+            <span data-copy-label>Copy walkthrough</span>
+          </button>
+        </div>
+        <pre
+          class="code-scroll m-0 rounded-lg border border-[var(--border)] bg-[var(--bg)] p-4 text-[0.8rem] leading-6 text-[var(--ink)]"
+        ><code>{WALKTHROUGH_SNIPPET}</code></pre>
+      </div>
+    </details>
+  </div>
+</section>
+
+<script>
+  const installTabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-install-tab]'));
+  const installPanels = Array.from(document.querySelectorAll<HTMLElement>('[data-install-panel]'));
+
+  installTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const targetId = tab.dataset.installTab;
+      installTabs.forEach((btn) => {
+        const active = btn.dataset.installTab === targetId;
+        btn.setAttribute('aria-selected', String(active));
+        btn.className = active
+          ? 'pressable min-h-[40px] rounded-lg border border-[var(--accent)]/60 bg-[var(--accent)]/15 px-3.5 text-xs font-mono font-medium text-[var(--ink)]'
+          : 'pressable hover-surface min-h-[40px] rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3.5 text-xs font-mono font-medium text-[var(--muted)]';
+      });
+
+      installPanels.forEach((panel) => {
+        panel.classList.toggle('hidden', panel.dataset.installPanel !== targetId);
+      });
+    });
+  });
+
+  // Shared copy handler for Hero + Install buttons
+  document.querySelectorAll<HTMLButtonElement>('[data-copy-text]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const text = btn.dataset.copyText || '';
+      const label = btn.querySelector('[data-copy-label]');
+      const original = label?.textContent || 'Copy';
+      try {
+        await navigator.clipboard.writeText(text);
+        if (label) {
+          label.textContent = 'Copied';
+          setTimeout(() => {
+            label.textContent = original;
+          }, 1600);
+        }
+      } catch {
+        // Clipboard API unavailable
+      }
+    });
+  });
+</script>
