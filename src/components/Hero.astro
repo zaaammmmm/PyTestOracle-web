@@ -1,4 +1,6 @@
 ---
+import HeroMockup from './HeroMockup';
+
 const installCmd = 'pipx install git+https://github.com/zaaammmmm/PyTestOracle.git@v0.1.0';
 ---
 
@@ -73,95 +75,6 @@ const installCmd = 'pipx install git+https://github.com/zaaammmmm/PyTestOracle.g
       </div>
     </div>
 
-    <!-- Single clean split terminal/code panel (no nested double window titlebars) -->
-    <div
-      class="mt-10 overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)]"
-    >
-      <div
-        class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] bg-[var(--surface-elevated)] px-4 py-2.5 text-xs"
-      >
-        <div class="flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-[var(--muted)]">
-          <span class="text-[var(--ink)]">tests/test_discount.py</span>
-          <span class="hidden sm:inline" aria-hidden="true">/</span>
-          <span class="hidden sm:inline">pytest-oracle --paths tests/test_discount.py</span>
-        </div>
-        <div class="flex items-center gap-2 font-mono tabular-nums">
-          <span
-            class="rounded-full border border-[var(--danger)]/40 bg-[var(--danger)]/15 px-2.5 py-0.5 text-[0.72rem] font-semibold text-[#FCA5A5]"
-          >
-            status=FAIL
-          </span>
-          <span
-            class="rounded-full border border-[var(--border)] bg-[var(--bg)] px-2.5 py-0.5 text-[0.72rem] text-[var(--muted)]"
-          >
-            exit 1
-          </span>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 divide-y divide-[var(--border)] lg:grid-cols-2 lg:divide-x lg:divide-y-0">
-        <!-- Left: Real Python test with silent tuple bug -->
-        <div class="min-w-0 p-4 sm:p-5">
-          <div class="mb-3 flex items-center justify-between text-xs font-mono text-[var(--muted)]">
-            <span>// input test file</span>
-            <span class="text-[#FCA5A5]">line 5: always truthy tuple</span>
-          </div>
-          <div class="code-scroll rounded-lg border border-[var(--border)] bg-[var(--bg)] py-3 text-[0.82rem] leading-6">
-            <div class="flex px-3">
-              <span class="w-7 shrink-0 select-none text-right pr-3 text-[var(--muted)]/60 tabular-nums">1</span>
-              <code class="text-[var(--muted)]">from src.discount import apply_discount</code>
-            </div>
-            <div class="flex px-3">
-              <span class="w-7 shrink-0 select-none text-right pr-3 text-[var(--muted)]/60 tabular-nums">2</span>
-              <code> </code>
-            </div>
-            <div class="flex px-3">
-              <span class="w-7 shrink-0 select-none text-right pr-3 text-[var(--muted)]/60 tabular-nums">3</span>
-              <code> </code>
-            </div>
-            <div class="flex px-3">
-              <span class="w-7 shrink-0 select-none text-right pr-3 text-[var(--muted)]/60 tabular-nums">4</span>
-              <code class="text-[var(--ink)]">def test_discount_tuple_bug():</code>
-            </div>
-            <div class="flex bg-[var(--danger)]/12 px-3">
-              <span class="w-7 shrink-0 select-none text-right pr-3 font-semibold text-[#FCA5A5] tabular-nums">5</span>
-              <code class="text-[var(--ink)]">    assert (apply_discount(100.0, 0.1) == 90.0, "wrong total")</code>
-            </div>
-          </div>
-          <p class="mt-3 text-xs text-[var(--muted)]">
-            Python parses <code class="text-[var(--ink)]">assert (cond, msg)</code> as a non-empty
-            2-tuple, which is always truthy. <code class="text-[var(--ink)]">pytest</code> passes
-            even if <code class="text-[var(--ink)]">apply_discount</code> returns the wrong value.
-          </p>
-        </div>
-
-        <!-- Right: Exact CLI verdict -->
-        <div class="min-w-0 p-4 sm:p-5">
-          <div class="mb-3 flex items-center justify-between text-xs font-mono text-[var(--muted)]">
-            <span>// pytest-oracle output</span>
-            <span class="tabular-nums text-[var(--amber)]">threshold=50</span>
-          </div>
-
-          <pre
-            class="code-scroll m-0 rounded-lg border border-[var(--border)] bg-[var(--bg)] p-3.5 text-[0.8rem] leading-6 text-[var(--ink)]"
-          ><code><span class="text-[var(--muted)]">$</span> pytest-oracle --paths tests/test_discount.py
-pytest-oracle | <span class="font-semibold text-[#FCA5A5]">status=FAIL</span> | mode=zero-config | base=paths | threshold=50
-
-Location                  Function                  OWI           Findings
-tests/test_discount.py:4  test_discount_tuple_bug   <span class="font-semibold text-[#FCA5A5]">[65.0, 65.0]</span>  <span class="font-semibold text-[#FCA5A5]">W02(certain)@5</span>
-
-Suggestion:
-  Remove outer parentheses around `assert (cond, msg)` and assert
-  a real computed value.</code></pre>
-
-          <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs font-mono tabular-nums text-[var(--muted)]">
-            <span>OWI interval: <strong class="text-[#FCA5A5]">[65.0, 65.0]</strong></span>
-            <a href="#demo" class="hover-ink text-[var(--accent)] underline underline-offset-4">
-              Inspect Rich, JSON &amp; SARIF outputs
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
+    <HeroMockup client:load />
   </div>
 </section>
