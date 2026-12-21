@@ -8,119 +8,125 @@ const navLinks = [
 ];
 ---
 
-<header class="sticky top-0 z-40 h-16 border-b border-[var(--border)] bg-[#0B0E14]/95">
-  <div class="site-container flex h-full items-center justify-between gap-4">
-    <a
-      href="#top"
-      class="flex items-center gap-2.5 text-[var(--ink)] no-underline"
-      aria-label="PyTestOracle home"
-    >
-      <svg
-        width="24"
-        height="24"
-        viewBox="0 0 32 32"
-        fill="none"
-        aria-hidden="true"
-        class="shrink-0"
-      >
-        <rect width="32" height="32" rx="7" fill="#121722" />
-        <rect x="1" y="1" width="30" height="30" rx="6" stroke="#2B3548" stroke-width="1.5" />
-        <path
-          d="M9 11.5L14.5 16L9 20.5"
-          stroke="#22C55E"
-          stroke-width="2.2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        />
-        <path d="M16.5 20.5H23" stroke="#FFB347" stroke-width="2.2" stroke-linecap="round" />
-      </svg>
-      <span class="text-[0.95rem] font-semibold tracking-[-0.01em] text-[var(--ink)]">
-        PyTestOracle
-      </span>
-      <span
-        class="font-mono tabular-nums rounded-full border border-[var(--border)] bg-[var(--surface)] px-2 py-0.5 text-[0.72rem] text-[var(--muted)]"
-      >
-        v0.1.0
-      </span>
-    </a>
-
-    <nav aria-label="Primary" class="hidden items-center gap-7 min-[940px]:flex">
-      {
-        navLinks.map((link) => (
-          <a
-            href={link.href}
-            class="hover-ink text-sm font-medium text-[var(--muted)] no-underline transition-colors duration-150"
-          >
-            {link.label}
-          </a>
-        ))
-      }
-    </nav>
-
-    <div class="hidden items-center gap-3 min-[940px]:flex">
+<header
+  id="site-header"
+  data-scrolled="false"
+  class="fixed inset-x-0 top-0 z-40 transition-transform duration-200"
+>
+  <div id="header-shell" class="header-shell mx-auto w-full transition-[max-width,padding] duration-200">
+    <div id="header-bar" class="header-bar flex h-16 items-center justify-between gap-4 px-6">
       <a
-        href="https://github.com/zaaammmmm/PyTestOracle"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="pressable hover-surface hover-ink inline-flex min-h-[38px] items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3.5 text-sm font-medium text-[var(--muted)] no-underline"
+        href="#top"
+        class="flex items-center gap-2.5 text-[var(--ink)] no-underline"
+        aria-label="PyTestOracle home"
       >
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <svg
+          width="24"
+          height="24"
+          viewBox="0 0 32 32"
+          fill="none"
+          aria-hidden="true"
+          class="shrink-0"
+        >
+          <rect width="32" height="32" rx="7" fill="#0F131C" />
+          <rect x="1" y="1" width="30" height="30" rx="6" stroke="#232B3B" stroke-width="1.5" />
           <path
-            d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+            d="M9 11.5L14.5 16L9 20.5"
+            stroke="#22C55E"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
           />
+          <path d="M16.5 20.5H23" stroke="#FFB347" stroke-width="2.2" stroke-linecap="round" />
         </svg>
-        <span>GitHub</span>
+        <span class="text-[0.95rem] font-semibold tracking-[-0.01em] text-[var(--ink)]">
+          PyTestOracle
+        </span>
+        <span
+          class="font-mono tabular-nums rounded-full border border-[var(--border)] bg-[var(--surface)]/80 px-2 py-0.5 text-[0.72rem] text-[var(--muted)]"
+        >
+          v0.1.0
+        </span>
       </a>
-      <a
-        href="#install"
-        class="pressable btn-primary inline-flex min-h-[38px] items-center rounded-lg bg-[var(--accent)] px-4 text-sm font-semibold text-[var(--on-accent)] no-underline"
-      >
-        Install
-      </a>
-    </div>
 
-    <button
-      id="mobile-menu-toggle"
-      type="button"
-      class="pressable hover-surface inline-flex size-11 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] min-[940px]:hidden"
-      aria-expanded="false"
-      aria-controls="mobile-nav-drawer"
-      aria-label="Open navigation menu"
-    >
-      <svg
-        id="mobile-menu-icon-open"
-        width="20"
-        height="20"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        aria-hidden="true"
+      <nav aria-label="Primary" class="hidden items-center gap-7 min-[940px]:flex">
+        {
+          navLinks.map((link) => (
+            <a
+              href={link.href}
+              class="hover-ink text-sm font-medium text-[var(--muted)] no-underline transition-colors duration-150"
+            >
+              {link.label}
+            </a>
+          ))
+        }
+      </nav>
+
+      <div class="hidden items-center gap-3 min-[940px]:flex">
+        <a
+          href="https://github.com/zaaammmmm/PyTestOracle"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="pressable hover-surface hover-ink inline-flex min-h-[38px] items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)]/90 px-3.5 text-sm font-medium text-[var(--muted)] no-underline"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+            />
+          </svg>
+          <span>GitHub</span>
+        </a>
+        <a
+          href="#install"
+          class="pressable btn-primary inline-flex min-h-[38px] items-center rounded-full bg-[var(--accent)] px-4 text-sm font-semibold text-[var(--on-accent)] no-underline"
+        >
+          Install
+        </a>
+      </div>
+
+      <button
+        id="mobile-menu-toggle"
+        type="button"
+        class="pressable hover-surface inline-flex size-11 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] min-[940px]:hidden"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+        aria-label="Open navigation menu"
       >
-        <path d="M4 7h16M4 12h16M4 17h16" />
-      </svg>
-      <svg
-        id="mobile-menu-icon-close"
-        width="20"
-        height="20"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        aria-hidden="true"
-        class="hidden"
-      >
-        <path d="M6 6l12 12M18 6L6 18" />
-      </svg>
-    </button>
+        <svg
+          id="mobile-menu-icon-open"
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+        <svg
+          id="mobile-menu-icon-close"
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          aria-hidden="true"
+          class="hidden"
+        >
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+    </div>
   </div>
 
   <div
     id="mobile-nav-drawer"
     data-open="false"
-    class="mobile-drawer absolute inset-x-0 top-16 z-30 border-b border-[var(--border)] bg-[var(--surface)] shadow-xl min-[940px]:hidden"
+    class="mobile-drawer absolute inset-x-0 top-full z-30 mx-3 mt-1 rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-xl min-[940px]:hidden"
   >
     <nav aria-label="Mobile navigation" class="site-container flex flex-col py-4">
       {
@@ -138,7 +144,7 @@ const navLinks = [
         <a
           href="#install"
           data-mobile-nav-link
-          class="pressable btn-primary inline-flex min-h-[44px] flex-1 items-center justify-center rounded-lg bg-[var(--accent)] px-4 text-sm font-semibold text-[var(--on-accent)] no-underline"
+          class="pressable btn-primary inline-flex min-h-[44px] flex-1 items-center justify-center rounded-full bg-[var(--accent)] px-4 text-sm font-semibold text-[var(--on-accent)] no-underline"
         >
           Install v0.1.0
         </a>
@@ -146,7 +152,7 @@ const navLinks = [
           href="https://github.com/zaaammmmm/PyTestOracle"
           target="_blank"
           rel="noopener noreferrer"
-          class="pressable inline-flex min-h-[44px] flex-1 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--bg)] px-4 text-sm font-medium text-[var(--ink)] no-underline"
+          class="pressable inline-flex min-h-[44px] flex-1 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--bg)] px-4 text-sm font-medium text-[var(--ink)] no-underline"
         >
           View on GitHub
         </a>
@@ -156,10 +162,20 @@ const navLinks = [
 </header>
 
 <script>
+  const siteHeader = document.getElementById('site-header');
   const toggleBtn = document.getElementById('mobile-menu-toggle');
   const drawer = document.getElementById('mobile-nav-drawer');
   const iconOpen = document.getElementById('mobile-menu-icon-open');
   const iconClose = document.getElementById('mobile-menu-icon-close');
+
+  function updateHeaderScrollState() {
+    if (!siteHeader) return;
+    const scrolled = window.scrollY > 20;
+    siteHeader.setAttribute('data-scrolled', String(scrolled));
+  }
+
+  updateHeaderScrollState();
+  window.addEventListener('scroll', updateHeaderScrollState, { passive: true });
 
   function setDrawerOpen(open: boolean) {
     if (!toggleBtn || !drawer) return;

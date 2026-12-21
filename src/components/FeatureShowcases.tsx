@@ -84,7 +84,7 @@ export default function FeatureShowcases() {
 
           <div className="min-w-0 lg:col-span-5">
             <div className="font-mono text-xs text-[var(--amber)]">// zero-argument smart cli</div>
-            <h2 className="mt-2.5 text-2xl font-bold tracking-[-0.02em] text-[var(--ink)] sm:text-[1.75rem]">
+            <h2 className="display-sub mt-2.5 text-[var(--ink)]">
               Type pytest-oracle. No flags, no config boilerplate.
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-[var(--muted)] sm:text-base">
@@ -124,7 +124,7 @@ export default function FeatureShowcases() {
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
           <div className="order-2 min-w-0 lg:order-1 lg:col-span-5">
             <div className="font-mono text-xs text-[var(--amber)]">// sarif v2.1.0</div>
-            <h2 className="mt-2.5 text-2xl font-bold tracking-[-0.02em] text-[var(--ink)] sm:text-[1.75rem]">
+            <h2 className="display-sub mt-2.5 text-[var(--ink)]">
               Inline pull request annotations in GitHub Code Scanning.
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-[var(--muted)] sm:text-base">
@@ -344,7 +344,7 @@ export default function FeatureShowcases() {
 
           <div className="min-w-0 lg:col-span-5">
             <div className="font-mono text-xs text-[var(--amber)]">// diff + spec aware</div>
-            <h2 className="mt-2.5 text-2xl font-bold tracking-[-0.02em] text-[var(--ink)] sm:text-[1.75rem]">
+            <h2 className="display-sub mt-2.5 text-[var(--ink)]">
               Pairs changed functions and verifies negative test criteria.
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-[var(--muted)] sm:text-base">

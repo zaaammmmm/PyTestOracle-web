@@ -1,12 +1,12 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #0B0E14;
-  --surface: #121722;
-  --surface-elevated: #181F2E;
-  --border: #2B3548;
+  --bg: #07090E;
+  --surface: #0F131C;
+  --surface-elevated: #161C29;
+  --border: #232B3B;
   --ink: #F8FAFC;
-  --muted: #94A3B8;
+  --muted: #9CA3AF;
   --accent: #22C55E;
   --on-accent: #052E16;
   --amber: #FFB347;
@@ -48,6 +48,18 @@
     font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   }
 
+  a[href],
+  button:not(:disabled),
+  [role="button"],
+  [role="tab"],
+  summary {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
   ::selection {
     background-color: rgba(34, 197, 94, 0.24);
     color: var(--ink);
@@ -75,16 +87,59 @@
   padding-inline: 24px;
 }
 
-/* Section vertical rhythm */
+/* Section vertical rhythm (seamless, no horizontal dividers) */
 .site-section {
-  padding-block: 56px;
-  border-top: 1px solid var(--border);
+  padding-block: 72px;
 }
 
 @media (min-width: 768px) {
   .site-section {
-    padding-block: 88px;
+    padding-block: 112px;
   }
+}
+
+/* Editorial display scale matching recording.mp4 hierarchy */
+.display-hero {
+  font-size: clamp(2.5rem, 6vw, 4.65rem);
+  font-weight: 700;
+  line-height: 1.03;
+  letter-spacing: -0.036em;
+}
+
+.display-section {
+  font-size: clamp(1.95rem, 4.1vw, 3.15rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.032em;
+}
+
+.display-sub {
+  font-size: clamp(1.65rem, 3.1vw, 2.35rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.028em;
+}
+
+/* Expanded rich Hero atmospheric wash that melts seamlessly into --bg */
+.hero-backdrop {
+  position: relative;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse 110% 62% at 50% -6%, rgba(16, 185, 129, 0.34) 0%, rgba(6, 95, 70, 0.28) 32%, rgba(7, 9, 14, 0) 74%),
+    radial-gradient(ellipse 75% 48% at 22% 16%, rgba(34, 197, 94, 0.16) 0%, transparent 66%),
+    radial-gradient(ellipse 70% 45% at 78% 14%, rgba(245, 158, 11, 0.12) 0%, transparent 64%),
+    linear-gradient(180deg, #0D1F1A 0%, #091214 42%, #07090E 100%);
+}
+
+.hero-backdrop::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 220px;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(7, 9, 14, 0) 0%, #07090E 100%);
 }
 
 /* Skip link: hidden until keyboard-focused */
@@ -173,6 +228,36 @@ details[open] .accordion-chevron {
 
 .accordion-chevron {
   transition: transform 180ms var(--ease-out);
+}
+
+/* Floating navbar transitions (docked at top -> floating pill on scroll) */
+#site-header .header-shell {
+  max-width: 1168px;
+  padding-inline: 0;
+}
+
+#site-header .header-bar {
+  border: 1px solid transparent;
+  border-radius: 0;
+  background-color: transparent;
+  transition: background-color 220ms var(--ease-out), border-color 220ms var(--ease-out), border-radius 220ms var(--ease-out), box-shadow 220ms var(--ease-out), backdrop-filter 220ms var(--ease-out);
+}
+
+#site-header[data-scrolled="true"] {
+  transform: translateY(10px);
+}
+
+#site-header[data-scrolled="true"] .header-shell {
+  max-width: 1080px;
+  padding-inline: 16px;
+}
+
+#site-header[data-scrolled="true"] .header-bar {
+  border-color: var(--border);
+  border-radius: 16px;
+  background-color: rgba(15, 19, 28, 0.88);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
 }
 
 /* Mobile drawer transitions */
