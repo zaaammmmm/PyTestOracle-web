@@ -1,0 +1,337 @@
+---
+import { INSTALL_TABS, WALKTHROUGH_SNIPPET } from '../data/installTabs';
+
+const OS_INSTALL_SNIPPETS = {
+  linux: {
+    label: 'Linux',
+    filename: 'bash · Linux · Python >= 3.11 + git',
+    note: 'Install globally with pipx (recommended) or inside a virtualenv. Verified in CI on ubuntu-latest (Python 3.11/3.12).',
+    code: `# Isolated global CLI (recommended)
+pipx install git+https://github.com/zaaammmmm/PyTestOracle.git@v0.1.0
+
+# Or inside a project virtualenv
+python3 -m pip install git+https://github.com/zaaammmmm/PyTestOracle.git@v0.1.0
+
+# Verify installation
+pytest-oracle --version`,
+  },
+  macos: {
+    label: 'macOS',
+    filename: 'zsh · macOS · Python >= 3.11 + git',
+    note: 'Install via Homebrew pipx or inside a project virtualenv. Designed cross-platform with POSIX path normalization.',
+    code: `# Install pipx with Homebrew (if not installed)
+brew install pipx && pipx ensurepath
+
+# Install PyTestOracle v0.1.0
+pipx install git+https://github.com/zaaammmmm/PyTestOracle.git@v0.1.0
+
+# Or inside a project virtualenv
+python3 -m pip install git+https://github.com/zaaammmmm/PyTestOracle.git@v0.1.0
+
+# Verify installation
+pytest-oracle --version`,
+  },
+  windows: {
+    label: 'Windows',
+    filename: 'PowerShell · Windows · Python >= 3.11 + git',
+    note: 'Install with pipx or py -3 launcher. Designed cross-platform for Python 3.11+ (Windows CI runners not yet automated).',
+    code: `# Install pipx via Python launcher (if not installed)
+py -3 -m pip install --user pipx
+py -3 -m pipx ensurepath
+
+# Install PyTestOracle v0.1.0
+pipx install git+https://github.com/zaaammmmm/PyTestOracle.git@v0.1.0
+
+# Or inside a project virtualenv
+py -3 -m pip install git+https://github.com/zaaammmmm/PyTestOracle.git@v0.1.0
+
+# Verify installation
+pytest-oracle --version`,
+  },
+};
+
+const serializedOsSnippets = JSON.stringify(OS_INSTALL_SNIPPETS);
+---
+
+<section id="install" class="site-section">
+  <div class="site-container">
+    <!-- Centered header & OS pill selector matching Hero / recording.mp4 composition -->
+    <div class="mx-auto flex max-w-2xl flex-col items-center text-center">
+      <div class="font-mono text-xs text-[var(--amber)]">// install &amp; ci</div>
+      <h2 class="mt-3 text-3xl font-bold leading-[1.1] tracking-[-0.03em] text-[var(--ink)] sm:text-4xl">
+        Install and wire into CI
+      </h2>
+      <p class="mt-4 max-w-[58ch] text-base text-[var(--muted)]">
+        Requires Python <code class="text-[0.92em] text-[var(--ink)]">&gt;= 3.11</code> and
+        <code class="text-[0.92em] text-[var(--ink)]">git</code>. Pick your operating system or
+        drop directly into <code class="text-[0.92em] text-[var(--ink)]">pre-commit</code> and
+        GitHub Actions.
+      </p>
+
+      <!-- Centered OS CTA pills with native OS logos -->
+      <div
+        class="mt-7 flex flex-wrap items-center justify-center gap-2.5"
+        role="group"
+        aria-label="Select operating system"
+      >
+        <button
+          type="button"
+          data-os-btn="linux"
+          aria-pressed="true"
+          class="pressable inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[var(--accent)] bg-[var(--accent)] px-5 text-sm font-semibold text-[var(--on-accent)]"
+        >
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.1"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <polyline points="4 17 10 11 4 5"></polyline>
+            <line x1="12" y1="19" x2="20" y2="19"></line>
+          </svg>
+          <span>Linux</span>
+        </button>
+
+        <button
+          type="button"
+          data-os-btn="macos"
+          aria-pressed="false"
+          class="pressable hover-surface hover-border inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-5 text-sm font-medium text-[var(--ink)]"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.09-.52 2.72-1.3z"
+            ></path>
+          </svg>
+          <span>macOS</span>
+        </button>
+
+        <button
+          type="button"
+          data-os-btn="windows"
+          aria-pressed="false"
+          class="pressable hover-surface hover-border inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-5 text-sm font-medium text-[var(--ink)]"
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              d="M3 5.55L10.35 4.5v7.1H3V5.55zm8.25-1.18L21 3v8.6h-9.75V4.37zM3 12.4h7.35v7.1L3 18.45V12.4zm8.25 0H21V21l-9.75-1.37V12.4z"
+            ></path>
+          </svg>
+          <span>Windows</span>
+        </button>
+      </div>
+
+      <p class="mt-3.5 text-xs text-[var(--muted)]">
+        Pinned to <span class="font-mono text-[var(--ink)]">v0.1.0</span> · MIT License · Zero
+        runtime execution
+      </p>
+    </div>
+
+    <div
+      class="mt-8 overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)]"
+    >
+      <!-- Tablist -->
+      <div
+        role="tablist"
+        aria-label="Installation and integration options"
+        class="flex flex-wrap gap-1.5 border-b border-[var(--border)] bg-[var(--surface-elevated)] p-3 sm:px-4"
+      >
+        {
+          INSTALL_TABS.map((tab, idx) => (
+            <button
+              type="button"
+              role="tab"
+              id={`install-tab-${tab.id}`}
+              aria-controls={`install-panel-${tab.id}`}
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              data-install-tab={tab.id}
+              class={`pressable min-h-[40px] rounded-lg border px-3.5 text-xs font-mono font-medium ${
+                idx === 0
+                  ? 'border-[var(--accent)]/60 bg-[var(--accent)]/15 text-[var(--ink)]'
+                  : 'hover-surface border-[var(--border)] bg-[var(--bg)] text-[var(--muted)]'
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))
+        }
+      </div>
+
+      <!-- Tab Panels -->
+      {
+        INSTALL_TABS.map((tab, idx) => (
+          <div
+            role="tabpanel"
+            id={`install-panel-${tab.id}`}
+            aria-labelledby={`install-tab-${tab.id}`}
+            data-install-panel={tab.id}
+            class={idx === 0 ? 'p-4 sm:p-5' : 'hidden p-4 sm:p-5'}
+          >
+            <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div
+                  id={tab.id === 'cli-install' ? 'os-install-filename' : undefined}
+                  class="font-mono text-xs text-[var(--amber)]"
+                >
+                  {tab.id === 'cli-install' ? OS_INSTALL_SNIPPETS.linux.filename : tab.filename}
+                </div>
+                <p
+                  id={tab.id === 'cli-install' ? 'os-install-note' : undefined}
+                  class="mt-0.5 text-sm text-[var(--muted)]"
+                >
+                  {tab.id === 'cli-install' ? OS_INSTALL_SNIPPETS.linux.note : tab.note}
+                </p>
+              </div>
+              <button
+                type="button"
+                id={tab.id === 'cli-install' ? 'os-install-copy' : undefined}
+                data-copy-text={tab.id === 'cli-install' ? OS_INSTALL_SNIPPETS.linux.code : tab.code}
+                class="pressable hover-surface hover-ink inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3.5 text-xs font-mono text-[var(--muted)]"
+                aria-label={`Copy ${tab.label} snippet`}
+              >
+                <span data-copy-label>Copy snippet</span>
+              </button>
+            </div>
+            <pre
+              class="code-scroll m-0 rounded-lg border border-[var(--border)] bg-[var(--bg)] p-4 text-[0.82rem] leading-6 text-[var(--ink)]"
+            ><code id={tab.id === 'cli-install' ? 'os-install-code' : undefined}>{tab.id === 'cli-install' ? OS_INSTALL_SNIPPETS.linux.code : tab.code}</code></pre>
+          </div>
+        ))
+      }
+    </div>
+
+    <!-- Collapsible 5-step try-it walkthrough -->
+    <details
+      class="mt-5 overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)]"
+    >
+      <summary
+        class="hover-surface flex min-h-[54px] cursor-pointer items-center justify-between gap-4 px-5 py-3.5 text-sm font-semibold text-[var(--ink)]"
+      >
+        <span>5-step local walkthrough (src/discount.py + tests/test_discount.py)</span>
+        <svg
+          class="accordion-chevron size-4 shrink-0 text-[var(--muted)]"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M6 9l6 6 6-6" />
+        </svg>
+      </summary>
+      <div class="border-t border-[var(--border)] p-4 sm:p-5">
+        <div class="mb-3 flex items-center justify-between gap-2">
+          <span class="font-mono text-xs text-[var(--muted)]">
+            // run in a throwaway folder to verify W02 detection end-to-end
+          </span>
+          <button
+            type="button"
+            data-copy-text={WALKTHROUGH_SNIPPET}
+            class="pressable hover-surface hover-ink inline-flex min-h-[36px] shrink-0 items-center rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 text-xs font-mono text-[var(--muted)]"
+          >
+            <span data-copy-label>Copy walkthrough</span>
+          </button>
+        </div>
+        <pre
+          class="code-scroll m-0 rounded-lg border border-[var(--border)] bg-[var(--bg)] p-4 text-[0.8rem] leading-6 text-[var(--ink)]"
+        ><code>{WALKTHROUGH_SNIPPET}</code></pre>
+      </div>
+    </details>
+  </div>
+</section>
+
+<script id="os-install-data" type="application/json" set:html={serializedOsSnippets} />
+
+<script>
+  const installTabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-install-tab]'));
+  const installPanels = Array.from(document.querySelectorAll<HTMLElement>('[data-install-panel]'));
+
+  function activateInstallTab(targetId: string) {
+    installTabs.forEach((btn) => {
+      const active = btn.dataset.installTab === targetId;
+      btn.setAttribute('aria-selected', String(active));
+      btn.className = active
+        ? 'pressable min-h-[40px] rounded-lg border border-[var(--accent)]/60 bg-[var(--accent)]/15 px-3.5 text-xs font-mono font-medium text-[var(--ink)]'
+        : 'pressable hover-surface min-h-[40px] rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3.5 text-xs font-mono font-medium text-[var(--muted)]';
+    });
+
+    installPanels.forEach((panel) => {
+      panel.classList.toggle('hidden', panel.dataset.installPanel !== targetId);
+    });
+  }
+
+  installTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      activateInstallTab(tab.dataset.installTab || 'cli-install');
+    });
+  });
+
+  // OS switcher pills with native OS icons
+  type OsKey = 'linux' | 'macos' | 'windows';
+  const osDataEl = document.getElementById('os-install-data');
+  const osSnippets: Record<OsKey, { label: string; filename: string; note: string; code: string }> =
+    osDataEl ? JSON.parse(osDataEl.textContent || '{}') : {};
+  const osBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-os-btn]'));
+  const osFilenameEl = document.getElementById('os-install-filename');
+  const osNoteEl = document.getElementById('os-install-note');
+  const osCodeEl = document.getElementById('os-install-code');
+  const osCopyBtn = document.getElementById('os-install-copy') as HTMLButtonElement | null;
+
+  function selectOs(os: OsKey) {
+    const item = osSnippets[os] || osSnippets.linux;
+    if (!item) return;
+    if (osFilenameEl) osFilenameEl.textContent = item.filename;
+    if (osNoteEl) osNoteEl.textContent = item.note;
+    if (osCodeEl) osCodeEl.textContent = item.code;
+    if (osCopyBtn) osCopyBtn.dataset.copyText = item.code;
+
+    osBtns.forEach((btn) => {
+      const active = btn.dataset.osBtn === os;
+      btn.setAttribute('aria-pressed', String(active));
+      btn.className = active
+        ? 'pressable inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[var(--accent)] bg-[var(--accent)] px-5 text-sm font-semibold text-[var(--on-accent)]'
+        : 'pressable hover-surface hover-border inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-5 text-sm font-medium text-[var(--ink)]';
+    });
+  }
+
+  osBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activateInstallTab('cli-install');
+      selectOs((btn.dataset.osBtn as OsKey) || 'linux');
+    });
+  });
+
+  // Sync with HeroCtaOs auto-detection and click events
+  window.addEventListener('pto:select-os', (e: Event) => {
+    const os = ((e as CustomEvent<OsKey>).detail || 'linux') as OsKey;
+    activateInstallTab('cli-install');
+    selectOs(os);
+  });
+
+  // Shared copy handler for Install buttons
+  document.querySelectorAll<HTMLButtonElement>('[data-copy-text]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const text = btn.dataset.copyText || '';
+      const label = btn.querySelector('[data-copy-label]');
+      const original = label?.textContent || 'Copy';
+      try {
+        await navigator.clipboard.writeText(text);
+        if (label) {
+          label.textContent = 'Copied';
+          setTimeout(() => {
+            label.textContent = original;
+          }, 1600);
+        }
+      } catch {
+        // Clipboard API unavailable
+      }
+    });
+  });
+</script>

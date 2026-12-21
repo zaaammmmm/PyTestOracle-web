@@ -1,0 +1,42 @@
+---
+import HeroCtaOs from './HeroCtaOs';
+import HeroMockup from './HeroMockup';
+---
+
+<section id="top" class="pb-14 pt-12 md:pb-20 md:pt-20">
+  <div class="site-container">
+    <div class="mx-auto flex max-w-4xl flex-col items-center text-center">
+      <a
+        href="https://github.com/zaaammmmm/PyTestOracle/releases/tag/v0.1.0"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="pressable hover-surface hover-border inline-flex items-center gap-2.5 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3.5 py-1.5 text-xs font-medium text-[var(--muted)] no-underline"
+      >
+        <span class="size-2 rounded-full bg-[var(--accent)]" aria-hidden="true"></span>
+        <span class="font-mono tabular-nums text-[var(--ink)]">v0.1.0 is out</span>
+        <span class="h-3 w-px bg-[var(--border)]" aria-hidden="true"></span>
+        <span>Release notes</span>
+      </a>
+
+      <h1
+        class="mt-6 max-w-4xl text-[2.35rem] font-bold leading-[1.06] tracking-[-0.03em] text-[var(--ink)] sm:text-[3.35rem] md:text-[4.15rem]"
+      >
+        Catch weak pytest assertions before CI passes a broken test.
+      </h1>
+
+      <p class="mt-5 max-w-[62ch] text-base leading-relaxed text-[var(--muted)] sm:text-lg">
+        Run <code class="text-[0.92em] text-[var(--ink)]">pytest-oracle</code> with zero arguments
+        inside any Git repository. It auto-detects the Git root, resolves
+        <code class="text-[0.92em] text-[var(--ink)]">merge-base</code>, loads
+        <code class="text-[0.92em] text-[var(--ink)]">pyproject.toml</code>, and flags weak
+        <code class="text-[0.92em] text-[var(--ink)]">pytest</code> oracles (W01–W08) with stdlib
+        <code class="text-[0.92em] text-[var(--ink)]">ast</code> - without importing your code or
+        calling an LLM.
+      </p>
+
+      <HeroCtaOs client:load />
+    </div>
+
+    <HeroMockup client:load />
+  </div>
+</section>

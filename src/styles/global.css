@@ -1,0 +1,272 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #0B0E14;
+  --surface: #121722;
+  --surface-elevated: #181F2E;
+  --border: #2B3548;
+  --ink: #F8FAFC;
+  --muted: #94A3B8;
+  --accent: #22C55E;
+  --on-accent: #052E16;
+  --amber: #FFB347;
+  --danger: #EF4444;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    color-scheme: dark;
+    scroll-padding-top: 84px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    overflow-x: clip;
+    min-height: 100dvh;
+  }
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+    color: var(--ink);
+  }
+
+  p, li, dd {
+    text-wrap: pretty;
+  }
+
+  code, pre, kbd, samp {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  ::selection {
+    background-color: rgba(34, 197, 94, 0.24);
+    color: var(--ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--amber);
+    outline-offset: 2px;
+  }
+}
+
+.font-mono {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Container matching PRD 1120px + 24px gutter */
+.site-container {
+  width: 100%;
+  max-width: 1168px; /* 1120px content + 24px*2 padding */
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+/* Section vertical rhythm */
+.site-section {
+  padding-block: 56px;
+  border-top: 1px solid var(--border);
+}
+
+@media (min-width: 768px) {
+  .site-section {
+    padding-block: 88px;
+  }
+}
+
+/* Skip link: hidden until keyboard-focused */
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 50;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background-color: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+  font-size: 0.875rem;
+  transform: translateY(-140%);
+  transition: transform 160ms var(--ease-out);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* Pressable control feedback (emil-design-eng) */
+.pressable {
+  transition: transform 160ms var(--ease-out), background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.pressable:active {
+  transform: scale(0.97);
+}
+
+/* Code blocks: NEVER wrap CLI commands mid-word */
+.code-scroll {
+  white-space: pre;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-color: var(--border) var(--surface);
+  scrollbar-width: thin;
+}
+
+.code-scroll::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+
+.code-scroll::-webkit-scrollbar-track {
+  background: var(--surface);
+}
+
+.code-scroll::-webkit-scrollbar-thumb {
+  background-color: var(--border);
+  border-radius: 4px;
+}
+
+/* Desktop hover rules gated for fine pointers only */
+@media (hover: hover) and (pointer: fine) {
+  .hover-surface:hover {
+    background-color: var(--surface-elevated);
+  }
+
+  .hover-ink:hover {
+    color: var(--ink);
+  }
+
+  .hover-border:hover {
+    border-color: #475569;
+  }
+
+  .btn-primary:hover {
+    background-color: #16A34A;
+  }
+}
+
+/* Details/summary native accordion polish */
+details > summary {
+  list-style: none;
+}
+
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+details[open] .accordion-chevron {
+  transform: rotate(180deg);
+}
+
+.accordion-chevron {
+  transition: transform 180ms var(--ease-out);
+}
+
+/* Mobile drawer transitions */
+.mobile-drawer {
+  opacity: 0;
+  transform: translateY(-8px);
+  pointer-events: none;
+  visibility: hidden;
+  transition: opacity 180ms var(--ease-drawer), transform 180ms var(--ease-drawer), visibility 180ms;
+}
+
+.mobile-drawer[data-open="true"] {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+  visibility: visible;
+}
+
+/* Lenis smooth scroll base */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+/* Smooth tab panel entrance (compositor-only opacity + transform) */
+[role="tabpanel"]:not(.hidden) {
+  animation: panelFadeIn 180ms var(--ease-out);
+}
+
+@keyframes panelFadeIn {
+  from {
+    opacity: 0.65;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Tilted W01-W08 mosaic marquee (compositor transform only) */
+@keyframes mosaicUp {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+@keyframes mosaicDown {
+  from {
+    transform: translateY(-50%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.mosaic-track-up {
+  animation: mosaicUp 24s linear infinite;
+}
+
+.mosaic-track-down {
+  animation: mosaicDown 26s linear infinite;
+}
+
+.mosaic-paused {
+  animation-play-state: paused;
+}
+
+/* Reduced motion: disable movement/transitions immediately */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .mosaic-track-up,
+  .mosaic-track-down {
+    animation: none !important;
+  }
+
+  .pressable:active {
+    transform: none;
+  }
+}
