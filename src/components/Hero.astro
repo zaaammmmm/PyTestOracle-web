@@ -25,11 +25,13 @@ const installCmd = 'pipx install git+https://github.com/zaaammmmm/PyTestOracle.g
       </h1>
 
       <p class="mt-5 max-w-[66ch] text-base leading-relaxed text-[var(--muted)] sm:text-lg">
-        PyTestOracle is a zero-execution static analyzer for Python 3.11+ written with stdlib
-        <code class="text-[0.92em] text-[var(--ink)]">ast</code> and
-        <code class="text-[0.92em] text-[var(--ink)]">git diff</code>. It flags empty,
-        tautological, swallowed, and mock-only test oracles (W01–W08) without importing your code
-        or calling an LLM.
+        Run <code class="text-[0.92em] text-[var(--ink)]">pytest-oracle</code> with zero arguments
+        inside any Git repository. It auto-detects the Git root, resolves
+        <code class="text-[0.92em] text-[var(--ink)]">merge-base</code>, loads
+        <code class="text-[0.92em] text-[var(--ink)]">pyproject.toml</code>, and flags weak
+        <code class="text-[0.92em] text-[var(--ink)]">pytest</code> oracles (W01–W08) with stdlib
+        <code class="text-[0.92em] text-[var(--ink)]">ast</code> — without importing your code or
+        calling an LLM.
       </p>
 
       <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:items-stretch">

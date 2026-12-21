@@ -80,7 +80,7 @@ export default function HeroMockup() {
             <span className="hidden sm:inline" aria-hidden="true">
               /
             </span>
-            <span className="hidden sm:inline">pytest-oracle --paths tests/test_discount.py</span>
+            <span className="hidden sm:inline">pytest-oracle (zero-arg)</span>
           </div>
 
           <div
@@ -246,11 +246,10 @@ export default function HeroMockup() {
               {mode === 'fail' ? (
                 <pre className="code-scroll m-0 rounded-lg border border-[var(--border)] bg-[var(--bg)] p-3.5 text-[0.8rem] leading-6 text-[var(--ink)]">
                   <code>
-                    <span className="text-[var(--muted)]">$</span> pytest-oracle --paths
-                    tests/test_discount.py{'\n'}
+                    <span className="text-[var(--muted)]">$</span> pytest-oracle{'\n'}
                     pytest-oracle |{' '}
                     <span className="font-semibold text-[#FCA5A5]">status=FAIL</span> |
-                    mode=zero-config | base=paths | threshold=50{'\n\n'}
+                    mode=zero-config | base=main | threshold=50{'\n\n'}
                     Location                  Function                  OWI           Findings{'\n'}
                     tests/test_discount.py:4  test_discount_tuple_bug   {' '}
                     <span className="font-semibold text-[#FCA5A5]">[65.0, 65.0]</span>  {' '}
@@ -263,11 +262,10 @@ export default function HeroMockup() {
               ) : (
                 <pre className="code-scroll m-0 rounded-lg border border-[var(--border)] bg-[var(--bg)] p-3.5 text-[0.8rem] leading-6 text-[var(--ink)]">
                   <code>
-                    <span className="text-[var(--muted)]">$</span> pytest-oracle --paths
-                    tests/test_discount.py{'\n'}
+                    <span className="text-[var(--muted)]">$</span> pytest-oracle{'\n'}
                     pytest-oracle |{' '}
                     <span className="font-semibold text-[var(--accent)]">status=PASS</span> |
-                    mode=zero-config | base=paths | threshold=50{'\n\n'}
+                    mode=zero-config | base=main | threshold=50{'\n\n'}
                     Location                  Function             OWI         Findings  Suggestion{'\n'}
                     tests/test_discount.py:4  test_discount_valid  {' '}
                     <span className="font-semibold text-[var(--accent)]">[0.0, 0.0]</span>  {' '}

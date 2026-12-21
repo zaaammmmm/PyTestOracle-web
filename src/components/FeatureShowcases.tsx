@@ -83,31 +83,40 @@ export default function FeatureShowcases() {
           </div>
 
           <div className="min-w-0 lg:col-span-5">
-            <div className="font-mono text-xs text-[var(--amber)]">// live cli run</div>
+            <div className="font-mono text-xs text-[var(--amber)]">// zero-argument smart cli</div>
             <h2 className="mt-2.5 text-2xl font-bold tracking-[-0.02em] text-[var(--ink)] sm:text-[1.75rem]">
-              From silent failure to verified assertion in one terminal pass.
+              Type pytest-oracle. No flags, no config boilerplate.
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-[var(--muted)] sm:text-base">
-              Run <code className="text-[0.92em] text-[var(--ink)]">pytest-oracle</code> inside any
-              Git repository. It flags the broken tuple assertion on line 5 with{' '}
-              <code className="tabular-nums text-[var(--ink)]">OWI [65.0, 65.0]</code>, exits{' '}
-              <code className="tabular-nums text-[var(--ink)]">1</code>, and turns green the instant
-              you assert the real return value.
+              Run <code className="text-[0.92em] text-[var(--ink)]">pytest-oracle</code> from any
+              subdirectory. It automatically resolves your repository context before running static
+              AST checks in under 200 ms:
             </p>
-            <ul className="mt-5 space-y-2.5 text-sm text-[var(--muted)]">
-              <li className="flex items-start gap-2.5">
-                <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-[var(--accent)]" />
-                <span>Zero module imports and zero pytest collection overhead.</span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-[var(--accent)]" />
-                <span>Runs under 200 ms P95 on 300-line test modules.</span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-[var(--accent)]" />
-                <span>Works identically in local pre-commit hooks and CI runners.</span>
-              </li>
-            </ul>
+            <div className="mt-5 grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--border)]">
+              <div className="bg-[var(--surface)] px-3.5 py-2.5 text-xs">
+                <span className="font-mono font-semibold text-[var(--accent)]">Git root</span>
+                <span className="ml-2 text-[var(--muted)]">
+                  Auto-locates the repository root from any nested working directory.
+                </span>
+              </div>
+              <div className="bg-[var(--surface)] px-3.5 py-2.5 text-xs">
+                <span className="font-mono font-semibold text-[var(--accent)]">merge-base</span>
+                <span className="ml-2 text-[var(--muted)]">
+                  Diffs changed &amp; untracked tests against{' '}
+                  <code className="text-[var(--ink)]">main</code>,{' '}
+                  <code className="text-[var(--ink)]">master</code>, or{' '}
+                  <code className="text-[var(--ink)]">develop</code>.
+                </span>
+              </div>
+              <div className="bg-[var(--surface)] px-3.5 py-2.5 text-xs">
+                <span className="font-mono font-semibold text-[var(--accent)]">pyproject.toml</span>
+                <span className="ml-2 text-[var(--muted)]">
+                  Auto-loads <code className="text-[var(--ink)]">[tool.pytest_oracle]</code>{' '}
+                  settings and <code className="text-[var(--ink)]">criteria.yaml</code> when
+                  present.
+                </span>
+              </div>
+            </div>
           </div>
         </div>
 
